@@ -4,13 +4,14 @@ import Link from 'next/link'
 import { Footprints, ChevronRight, Flame } from 'lucide-react'
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card'
 import { Sparkline } from '@/components/charts/sparkline'
+import { EditMetricDialog } from '@/components/ui/edit-metric-dialog'
 import { useHealthData } from '@/providers/health-data-provider'
 import { formatNumber } from '@/lib/utils'
 import { trendDirection, getTrendIndicator } from '@/lib/calculations'
 import { cn } from '@/lib/utils'
 
 export function ActivityCard() {
-  const { todayMetrics, metrics } = useHealthData()
+  const { todayMetrics, metrics, updateTodayMetric } = useHealthData()
 
   if (!todayMetrics) return null
 
@@ -23,12 +24,22 @@ export function ActivityCard() {
 
   return (
     <Link href="/activity">
-      <Card className="cursor-pointer transition-all hover:shadow-card-hover">
+      <Card className="group cursor-pointer transition-all hover:shadow-card-hover">
         <CardHeader className="pb-2">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Footprints className="h-4 w-4 text-foreground-subtle" />
               <CardTitle>Activity</CardTitle>
+              <EditMetricDialog
+                title="Steps"
+                value={todayMetrics.steps}
+                unit="steps"
+                onSave={(v) => updateTodayMetric('steps', v)}
+                min={0}
+                max={100000}
+                step={100}
+                description="Daily step count"
+              />
             </div>
             <ChevronRight className="h-4 w-4 text-foreground-subtle" />
           </div>

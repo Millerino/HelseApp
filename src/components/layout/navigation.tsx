@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Home, Moon, Heart, Activity, Calendar, BookOpen, Settings } from 'lucide-react'
+import { Home, Moon, Heart, Activity, Calendar, BookOpen, Settings, User } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 interface NavItem {
@@ -18,6 +18,10 @@ const navItems: NavItem[] = [
   { href: '/activity', icon: Activity, label: 'Activity' },
   { href: '/calendar', icon: Calendar, label: 'Calendar' },
   { href: '/log', icon: BookOpen, label: 'Log' },
+]
+
+const secondaryNavItems: NavItem[] = [
+  { href: '/profile', icon: User, label: 'Profile' },
 ]
 
 export function BottomNav() {
@@ -82,7 +86,25 @@ export function SideNav() {
         })}
       </div>
 
-      <div className="border-t border-border p-3">
+      <div className="border-t border-border p-3 space-y-1">
+        {secondaryNavItems.map((item) => {
+          const isActive = pathname === item.href
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={cn(
+                'flex items-center gap-3 rounded-button px-3 py-2.5 text-sm font-medium transition-colors',
+                isActive
+                  ? 'bg-background-muted text-foreground'
+                  : 'text-foreground-muted hover:bg-background-muted hover:text-foreground'
+              )}
+            >
+              <item.icon className="h-5 w-5" />
+              {item.label}
+            </Link>
+          )
+        })}
         <Link
           href="/settings"
           className={cn(

@@ -1,5 +1,5 @@
 /**
- * Core data types for Helse + Liv dashboard
+ * Core data types for Health + Life dashboard
  * These interfaces define the structure of health metrics data
  */
 
@@ -45,8 +45,32 @@ export interface JournalEntry {
   id: string
   dateTime: string        // ISO datetime
   text: string
-  tags: string[]          // e.g., ['alkohol', 'stress', 'sen mat', 'reise', 'trening']
+  tags: string[]
   mood?: 1 | 2 | 3 | 4 | 5  // 1=bad, 5=great
+}
+
+// Day plan for rest/workout scheduling
+export interface DayPlan {
+  date: string            // ISO date string
+  type: 'rest' | 'workout' | 'light'
+  note?: string
+}
+
+// User profile and goals
+export interface UserProfile {
+  currentWeight: number   // kg
+  goalWeight: number      // kg
+  currentCalories: number // daily intake
+  goalCalories: number    // target daily intake
+  challenges: string[]    // year challenges/focus areas
+  focusAreas: string[]    // what to focus on this year
+}
+
+// Weight/calorie log entry
+export interface WeightEntry {
+  date: string
+  weight: number          // kg
+  calories?: number       // consumed that day
 }
 
 // Status engine types
@@ -76,7 +100,7 @@ export interface CardConfig {
   order: number
 }
 
-export type CardId = 'sleep' | 'hrv' | 'restingHr' | 'activity' | 'calendar' | 'log'
+export type CardId = 'sleep' | 'hrv' | 'restingHr' | 'activity' | 'calendar' | 'log' | 'dayPlan' | 'mood'
 
 export interface FavoriteMetric {
   id: string
@@ -110,3 +134,14 @@ export const AVAILABLE_TAGS = [
 ] as const
 
 export type JournalTag = typeof AVAILABLE_TAGS[number]
+
+// Workout type labels
+export const WORKOUT_TYPES = [
+  { value: 'running', label: 'Running' },
+  { value: 'cycling', label: 'Cycling' },
+  { value: 'strength', label: 'Strength' },
+  { value: 'yoga', label: 'Yoga' },
+  { value: 'swimming', label: 'Swimming' },
+  { value: 'walking', label: 'Walking' },
+  { value: 'other', label: 'Other' },
+] as const

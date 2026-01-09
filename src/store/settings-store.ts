@@ -30,7 +30,7 @@ interface SettingsState extends UserSettings {
   resetSettings: () => void
 }
 
-const DEFAULT_CARD_ORDER: CardId[] = ['sleep', 'hrv', 'restingHr', 'activity', 'calendar', 'log']
+const DEFAULT_CARD_ORDER: CardId[] = ['sleep', 'hrv', 'restingHr', 'activity', 'dayPlan', 'mood', 'calendar', 'log']
 
 const DEFAULT_SETTINGS: UserSettings = {
   cardOrder: DEFAULT_CARD_ORDER,

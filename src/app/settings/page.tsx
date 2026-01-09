@@ -17,6 +17,8 @@ const cardLabels: Record<CardId, string> = {
   activity: 'Activity',
   calendar: 'Calendar',
   log: 'Log',
+  dayPlan: 'Training Schedule',
+  mood: 'Mood',
 }
 
 export default function SettingsPage() {

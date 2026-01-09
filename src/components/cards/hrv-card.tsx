@@ -4,12 +4,13 @@ import Link from 'next/link'
 import { Heart, ChevronRight } from 'lucide-react'
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card'
 import { Sparkline } from '@/components/charts/sparkline'
+import { EditMetricDialog } from '@/components/ui/edit-metric-dialog'
 import { useHealthData } from '@/providers/health-data-provider'
 import { trendDirection, deviationFromBaseline, formatPercent, getTrendIndicator } from '@/lib/calculations'
 import { cn } from '@/lib/utils'
 
 export function HRVCard() {
-  const { todayMetrics, metrics, baseline } = useHealthData()
+  const { todayMetrics, metrics, baseline, updateTodayMetric } = useHealthData()
 
   if (!todayMetrics) return null
 
@@ -21,12 +22,21 @@ export function HRVCard() {
 
   return (
     <Link href="/recovery">
-      <Card className="cursor-pointer transition-all hover:shadow-card-hover">
+      <Card className="group cursor-pointer transition-all hover:shadow-card-hover">
         <CardHeader className="pb-2">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Heart className="h-4 w-4 text-foreground-subtle" />
               <CardTitle>HRV</CardTitle>
+              <EditMetricDialog
+                title="HRV"
+                value={todayMetrics.hrv}
+                unit="ms"
+                onSave={(v) => updateTodayMetric('hrv', v)}
+                min={10}
+                max={200}
+                description="Heart Rate Variability in milliseconds"
+              />
             </div>
             <ChevronRight className="h-4 w-4 text-foreground-subtle" />
           </div>

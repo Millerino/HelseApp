@@ -24,6 +24,8 @@ import {
   ActivityCard,
   CalendarCard,
   LogCard,
+  DayPlannerCard,
+  MoodCard,
 } from '@/components/cards'
 import { useSettingsStore } from '@/store/settings-store'
 import type { CardId } from '@/types'
@@ -35,6 +37,8 @@ const cardComponents: Record<CardId, React.ComponentType> = {
   activity: ActivityCard,
   calendar: CalendarCard,
   log: LogCard,
+  dayPlan: DayPlannerCard,
+  mood: MoodCard,
 }
 
 export function CardGrid() {
