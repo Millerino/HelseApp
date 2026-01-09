@@ -55,7 +55,7 @@ export default function SleepPage() {
         </Link>
         <div className="flex items-center gap-2">
           <Moon className="h-5 w-5 text-foreground-subtle" />
-          <h1 className="text-page-header">Søvn</h1>
+          <h1 className="text-page-header">Sleep</h1>
         </div>
       </div>
 
@@ -64,30 +64,30 @@ export default function SleepPage() {
         <CardContent className="pt-5">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <div>
-              <p className="text-small text-foreground-subtle">Total søvn</p>
+              <p className="text-small text-foreground-subtle">Total sleep</p>
               <p className="text-metric text-foreground">
                 {formatDuration(todayMetrics.sleep.totalSleep)}
               </p>
             </div>
             <div>
-              <p className="text-small text-foreground-subtle">Søvnscore</p>
+              <p className="text-small text-foreground-subtle">Sleep score</p>
               <p className="text-metric text-foreground">{todayMetrics.sleep.score}</p>
             </div>
             <div>
-              <p className="text-small text-foreground-subtle">Tid i seng</p>
+              <p className="text-small text-foreground-subtle">Time in bed</p>
               <p className="text-metric text-foreground">
                 {formatDuration(todayMetrics.sleep.timeInBed)}
               </p>
             </div>
             <div>
-              <p className="text-small text-foreground-subtle">Oppvåkninger</p>
+              <p className="text-small text-foreground-subtle">Awakenings</p>
               <p className="text-metric text-foreground">{todayMetrics.sleep.awakenings}</p>
             </div>
           </div>
 
           <div className="grid grid-cols-3 gap-4 mt-4 pt-4 border-t border-border">
             <div>
-              <p className="text-small text-foreground-subtle">Dyp søvn</p>
+              <p className="text-small text-foreground-subtle">Deep sleep</p>
               <p className="text-secondary font-medium">
                 {formatDuration(todayMetrics.sleep.deepSleep)}
               </p>
@@ -105,7 +105,7 @@ export default function SleepPage() {
               </p>
             </div>
             <div>
-              <p className="text-small text-foreground-subtle">Lett søvn</p>
+              <p className="text-small text-foreground-subtle">Light sleep</p>
               <p className="text-secondary font-medium">
                 {formatDuration(todayMetrics.sleep.lightSleep)}
               </p>
@@ -120,15 +120,15 @@ export default function SleepPage() {
       {/* Charts */}
       <Tabs defaultValue="duration" className="w-full">
         <TabsList className="w-full justify-start">
-          <TabsTrigger value="duration">Varighet</TabsTrigger>
-          <TabsTrigger value="stages">Søvnfaser</TabsTrigger>
+          <TabsTrigger value="duration">Duration</TabsTrigger>
+          <TabsTrigger value="stages">Sleep stages</TabsTrigger>
           <TabsTrigger value="score">Score</TabsTrigger>
         </TabsList>
 
         <TabsContent value="duration">
           <Card>
             <CardHeader>
-              <CardTitle>Søvnvarighet (30 dager)</CardTitle>
+              <CardTitle>Sleep duration (30 days)</CardTitle>
             </CardHeader>
             <CardContent>
               <AreaChartComponent
@@ -145,7 +145,7 @@ export default function SleepPage() {
         <TabsContent value="stages">
           <Card>
             <CardHeader>
-              <CardTitle>Søvnfaser (30 dager)</CardTitle>
+              <CardTitle>Sleep stages (30 days)</CardTitle>
             </CardHeader>
             <CardContent>
               <SleepStagesChart data={last30} height={250} />
@@ -156,7 +156,7 @@ export default function SleepPage() {
         <TabsContent value="score">
           <Card>
             <CardHeader>
-              <CardTitle>Søvnscore (30 dager)</CardTitle>
+              <CardTitle>Sleep score (30 days)</CardTitle>
             </CardHeader>
             <CardContent>
               <AreaChartComponent
@@ -176,7 +176,7 @@ export default function SleepPage() {
         <CardHeader>
           <div className="flex items-center gap-2">
             <Info className="h-4 w-4 text-foreground-subtle" />
-            <CardTitle>Innsikt</CardTitle>
+            <CardTitle>Insights</CardTitle>
           </div>
         </CardHeader>
         <CardContent>
@@ -195,7 +195,7 @@ export default function SleepPage() {
       {tagCorrelations.length > 0 && (
         <Card>
           <CardHeader>
-            <CardTitle>Mulige sammenhenger</CardTitle>
+            <CardTitle>Possible correlations</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-3">
@@ -211,7 +211,7 @@ export default function SleepPage() {
               ))}
             </div>
             <p className="text-small text-foreground-subtle mt-4">
-              Basert på dine loggnotater de siste 30 dagene. Dette er observasjoner, ikke medisinske råd.
+              Based on your journal entries from the last 30 days. These are observations, not medical advice.
             </p>
           </CardContent>
         </Card>
@@ -232,9 +232,9 @@ function generateSleepInsights(
   // Duration insight
   const durationDiff = today.sleep.totalSleep - baseline.sleepDuration
   if (Math.abs(durationDiff) > 30) {
-    const direction = durationDiff > 0 ? 'mer' : 'mindre'
+    const direction = durationDiff > 0 ? 'more' : 'less'
     insights.push(
-      `Du sov ${formatDuration(Math.abs(durationDiff))} ${direction} enn ditt 14-dagers snitt.`
+      `You slept ${formatDuration(Math.abs(durationDiff))} ${direction} than your 14-day average.`
     )
   }
 
@@ -242,11 +242,11 @@ function generateSleepInsights(
   const deepPercent = (today.sleep.deepSleep / today.sleep.totalSleep) * 100
   if (deepPercent < 15) {
     insights.push(
-      'Dyp søvn var under 15% av total søvn. Dette stadiet er viktig for fysisk restitusjon.'
+      'Deep sleep was under 15% of total sleep. This stage is important for physical recovery.'
     )
   } else if (deepPercent > 20) {
     insights.push(
-      'God andel dyp søvn i natt, noe som støtter fysisk restitusjon og immunforsvar.'
+      'Good amount of deep sleep tonight, which supports physical recovery and immune system.'
     )
   }
 
@@ -254,31 +254,31 @@ function generateSleepInsights(
   const remPercent = (today.sleep.remSleep / today.sleep.totalSleep) * 100
   if (remPercent > 20) {
     insights.push(
-      'Solid REM-søvn i natt. REM-fasen er knyttet til hukommelse og emosjonell regulering.'
+      'Solid REM sleep tonight. REM stage is linked to memory and emotional regulation.'
     )
   }
 
   // Awakenings insight
   if (today.sleep.awakenings > 3) {
     insights.push(
-      `${today.sleep.awakenings} oppvåkninger kan påvirke søvnkvaliteten. Vurder sovemiljø og rutiner.`
+      `${today.sleep.awakenings} awakenings may affect sleep quality. Consider sleep environment and routines.`
     )
   }
 
   // Trend insight
-  if (trend === 'fallende') {
+  if (trend === 'falling') {
     insights.push(
-      'Søvnvarigheten har vært fallende de siste dagene. Prøv å prioritere hvile.'
+      'Sleep duration has been declining recently. Try to prioritize rest.'
     )
-  } else if (trend === 'stigende') {
+  } else if (trend === 'rising') {
     insights.push(
-      'Positiv trend: Søvnvarigheten har økt de siste dagene.'
+      'Positive trend: Sleep duration has increased in recent days.'
     )
   }
 
   // Always have at least one insight
   if (insights.length === 0) {
-    insights.push('Søvnen din ser ut til å være stabil og innenfor normalen.')
+    insights.push('Your sleep appears to be stable and within normal range.')
   }
 
   return insights.slice(0, 5)
@@ -288,11 +288,11 @@ function analyzeTagCorrelations(metrics: any[], entries: any[]): { tag: string; 
   const correlations: { tag: string; description: string }[] = []
 
   // Simple mock correlation analysis
-  const alcoholEntries = entries.filter(e => e.tags.includes('alkohol'))
+  const alcoholEntries = entries.filter(e => e.tags.includes('alcohol'))
   if (alcoholEntries.length > 0) {
     correlations.push({
-      tag: 'alkohol',
-      description: 'Kan påvirke søvnkvalitet og REM-søvn',
+      tag: 'alcohol',
+      description: 'May affect sleep quality and REM sleep',
     })
   }
 
@@ -300,15 +300,15 @@ function analyzeTagCorrelations(metrics: any[], entries: any[]): { tag: string; 
   if (stressEntries.length > 0) {
     correlations.push({
       tag: 'stress',
-      description: 'Korrelerer med flere oppvåkninger',
+      description: 'Correlates with more awakenings',
     })
   }
 
-  const lateFoodEntries = entries.filter(e => e.tags.includes('sen mat'))
+  const lateFoodEntries = entries.filter(e => e.tags.includes('late meal'))
   if (lateFoodEntries.length > 0) {
     correlations.push({
-      tag: 'sen mat',
-      description: 'Kan påvirke innsovning og søvnkvalitet',
+      tag: 'late meal',
+      description: 'May affect falling asleep and sleep quality',
     })
   }
 

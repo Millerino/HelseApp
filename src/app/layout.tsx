@@ -6,13 +6,13 @@ import { TooltipProvider } from '@/components/ui/tooltip'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'Helse + Liv',
-  description: 'Din daglige oversikt over helse og velvære',
+  title: 'Health + Life',
+  description: 'Your daily overview of health and wellness',
   manifest: '/manifest.json',
   appleWebApp: {
     capable: true,
     statusBarStyle: 'default',
-    title: 'Helse + Liv',
+    title: 'Health + Life',
   },
 }
 
@@ -30,7 +30,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="nb" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <body className="min-h-screen bg-background font-sans antialiased">
         <TooltipProvider>
           <HealthDataProvider>

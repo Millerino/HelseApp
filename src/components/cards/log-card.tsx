@@ -50,7 +50,7 @@ export function LogCard() {
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <BookOpen className="h-4 w-4 text-foreground-subtle" />
-            <CardTitle>Logg</CardTitle>
+            <CardTitle>Log</CardTitle>
           </div>
           <Link href="/log" onClick={(e) => e.stopPropagation()}>
             <ChevronRight className="h-4 w-4 text-foreground-subtle hover:text-foreground" />
@@ -63,7 +63,7 @@ export function LogCard() {
             <Input
               value={text}
               onChange={(e) => setText(e.target.value)}
-              placeholder="Hvordan føler du deg?"
+              placeholder="How are you feeling?"
               className="flex-1"
               onClick={(e) => e.stopPropagation()}
             />
@@ -97,7 +97,7 @@ export function LogCard() {
 
         {recentEntry && (
           <div className="mt-4 pt-3 border-t border-border">
-            <p className="text-small text-foreground-subtle mb-1">Siste notat:</p>
+            <p className="text-small text-foreground-subtle mb-1">Latest note:</p>
             <p className="text-sm text-foreground line-clamp-2">{recentEntry.text}</p>
             {recentEntry.tags.length > 0 && (
               <div className="flex flex-wrap gap-1 mt-2">

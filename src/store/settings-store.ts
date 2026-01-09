@@ -95,10 +95,10 @@ export const useSettingsStore = create<SettingsState>()(
 // Available metrics for favorites
 export const AVAILABLE_FAVORITE_METRICS = [
   { id: 'hrv', label: 'HRV', unit: 'ms' },
-  { id: 'restingHr', label: 'Hvilepuls', unit: 'bpm' },
-  { id: 'sleep', label: 'Søvn', unit: '' },
-  { id: 'sleepScore', label: 'Søvnscore', unit: '' },
-  { id: 'steps', label: 'Skritt', unit: '' },
-  { id: 'activeMinutes', label: 'Aktive min', unit: 'min' },
-  { id: 'deepSleep', label: 'Dyp søvn', unit: '' },
+  { id: 'restingHr', label: 'Resting HR', unit: 'bpm' },
+  { id: 'sleep', label: 'Sleep', unit: '' },
+  { id: 'sleepScore', label: 'Sleep Score', unit: '' },
+  { id: 'steps', label: 'Steps', unit: '' },
+  { id: 'activeMinutes', label: 'Active min', unit: 'min' },
+  { id: 'deepSleep', label: 'Deep Sleep', unit: '' },
 ] as const

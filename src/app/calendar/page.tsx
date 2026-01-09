@@ -48,12 +48,12 @@ export default function CalendarPage() {
           </Link>
           <div className="flex items-center gap-2">
             <Calendar className="h-5 w-5 text-foreground-subtle" />
-            <h1 className="text-page-header">Kalender</h1>
+            <h1 className="text-page-header">Calendar</h1>
           </div>
         </div>
         <Button variant="secondary" size="sm" disabled>
           <Plus className="h-4 w-4 mr-1" />
-          Ny avtale
+          New event
         </Button>
       </div>
 
@@ -63,7 +63,7 @@ export default function CalendarPage() {
           {formatDate(today, { weekday: true })}
         </p>
         <p className="text-small text-foreground-subtle mt-1">
-          {calendarEvents.length} avtaler i dag
+          {calendarEvents.length} events today
         </p>
       </div>
 
@@ -71,28 +71,28 @@ export default function CalendarPage() {
       <div className="flex justify-center gap-4">
         <span className="flex items-center gap-1.5 text-small">
           <span className="w-2 h-2 rounded-full bg-accent-blue" />
-          Jobb
+          Work
         </span>
         <span className="flex items-center gap-1.5 text-small">
           <span className="w-2 h-2 rounded-full bg-accent-green" />
-          Privat
+          Personal
         </span>
         <span className="flex items-center gap-1.5 text-small">
           <span className="w-2 h-2 rounded-full bg-accent-yellow" />
-          Helse
+          Health
         </span>
       </div>
 
       {/* Timeline view */}
       <div className="space-y-6">
         {morning.length > 0 && (
-          <TimeSection title="Morgen" events={morning} />
+          <TimeSection title="Morning" events={morning} />
         )}
         {afternoon.length > 0 && (
-          <TimeSection title="Ettermiddag" events={afternoon} />
+          <TimeSection title="Afternoon" events={afternoon} />
         )}
         {evening.length > 0 && (
-          <TimeSection title="Kveld" events={evening} />
+          <TimeSection title="Evening" events={evening} />
         )}
       </div>
 
@@ -100,9 +100,9 @@ export default function CalendarPage() {
         <Card>
           <CardContent className="py-12 text-center">
             <Calendar className="h-12 w-12 mx-auto text-foreground-subtle mb-4" />
-            <p className="text-foreground-muted">Ingen avtaler i dag</p>
+            <p className="text-foreground-muted">No events today</p>
             <p className="text-small text-foreground-subtle mt-1">
-              Nyt den ledige tiden!
+              Enjoy the free time!
             </p>
           </CardContent>
         </Card>
@@ -112,7 +112,7 @@ export default function CalendarPage() {
       <Card>
         <CardContent className="py-4">
           <p className="text-small text-foreground-subtle text-center">
-            Kalenderintegrasjon kommer snart. For nå vises demo-data.
+            Calendar integration coming soon. Showing demo data for now.
           </p>
         </CardContent>
       </Card>
@@ -156,10 +156,10 @@ function TimeSection({ title, events }: { title: string; events: any[] }) {
                         {event.title}
                       </h3>
                       <Badge variant="secondary" className={cn('shrink-0', colors.bg, colors.text)}>
-                        {event.type === 'work' && 'Jobb'}
-                        {event.type === 'personal' && 'Privat'}
-                        {event.type === 'health' && 'Helse'}
-                        {!event.type && 'Annet'}
+                        {event.type === 'work' && 'Work'}
+                        {event.type === 'personal' && 'Personal'}
+                        {event.type === 'health' && 'Health'}
+                        {!event.type && 'Other'}
                       </Badge>
                     </div>
 
@@ -193,6 +193,6 @@ function calculateDuration(start: string, end: string): string {
   if (diffMinutes < 60) return `${diffMinutes} min`
   const hours = Math.floor(diffMinutes / 60)
   const mins = diffMinutes % 60
-  if (mins === 0) return `${hours} time${hours > 1 ? 'r' : ''}`
-  return `${hours}t ${mins}m`
+  if (mins === 0) return `${hours} hour${hours > 1 ? 's' : ''}`
+  return `${hours}h ${mins}m`
 }

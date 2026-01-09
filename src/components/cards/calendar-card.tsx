@@ -28,7 +28,7 @@ export function CalendarCard() {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Calendar className="h-4 w-4 text-foreground-subtle" />
-              <CardTitle>I dag</CardTitle>
+              <CardTitle>Today</CardTitle>
             </div>
             <ChevronRight className="h-4 w-4 text-foreground-subtle" />
           </div>
@@ -36,7 +36,7 @@ export function CalendarCard() {
         <CardContent>
           {displayEvents.length === 0 ? (
             <p className="text-small text-foreground-subtle py-4 text-center">
-              Ingen avtaler i dag
+              No events today
             </p>
           ) : (
             <div className="space-y-3">
@@ -73,7 +73,7 @@ export function CalendarCard() {
 
               {hasMore && (
                 <p className="text-small text-foreground-subtle text-center pt-1">
-                  + {calendarEvents.length - 4} flere avtaler
+                  + {calendarEvents.length - 4} more events
                 </p>
               )}
             </div>

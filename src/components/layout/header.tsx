@@ -30,15 +30,15 @@ export function Header() {
             {isSyncing ? (
               <span className="flex items-center gap-1">
                 <RefreshCw className="h-3 w-3 animate-spin" />
-                Synkroniserer...
+                Syncing...
               </span>
             ) : lastSyncTime ? (
               <span className="flex items-center gap-1">
                 <Check className="h-3 w-3 text-accent-green" />
-                Synket {formatTime(lastSyncTime)}
+                Synced {formatTime(lastSyncTime)}
               </span>
             ) : (
-              <span>Ikke synket</span>
+              <span>Not synced</span>
             )}
           </div>
         </div>
@@ -50,7 +50,7 @@ export function Header() {
             size="icon-sm"
             onClick={syncData}
             disabled={isSyncing}
-            title="Synkroniser data"
+            title="Sync data"
           >
             <RefreshCw className={`h-4 w-4 ${isSyncing ? 'animate-spin' : ''}`} />
           </Button>
@@ -65,13 +65,13 @@ export function Header() {
               <DropdownMenuItem asChild>
                 <Link href="/settings">
                   <Settings className="mr-2 h-4 w-4" />
-                  Innstillinger
+                  Settings
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem onClick={syncData} disabled={isSyncing}>
                 <RefreshCw className={`mr-2 h-4 w-4 ${isSyncing ? 'animate-spin' : ''}`} />
-                Synkroniser
+                Sync
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>

@@ -12,7 +12,7 @@ export function cn(...inputs: ClassValue[]) {
  * Format a number with thousand separators
  */
 export function formatNumber(num: number): string {
-  return num.toLocaleString('nb-NO')
+  return num.toLocaleString('en-US')
 }
 
 /**
@@ -22,8 +22,8 @@ export function formatDuration(minutes: number): string {
   const hours = Math.floor(minutes / 60)
   const mins = minutes % 60
   if (hours === 0) return `${mins}m`
-  if (mins === 0) return `${hours}t`
-  return `${hours}t ${mins}m`
+  if (mins === 0) return `${hours}h`
+  return `${hours}h ${mins}m`
 }
 
 /**
@@ -31,26 +31,26 @@ export function formatDuration(minutes: number): string {
  */
 export function formatTime(date: Date | string): string {
   const d = typeof date === 'string' ? new Date(date) : date
-  return d.toLocaleTimeString('nb-NO', { hour: '2-digit', minute: '2-digit' })
+  return d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })
 }
 
 /**
- * Format date in Norwegian style
+ * Format date in English style
  */
 export function formatDate(date: Date | string, options?: { weekday?: boolean }): string {
   const d = typeof date === 'string' ? new Date(date) : date
 
   if (options?.weekday) {
-    return d.toLocaleDateString('nb-NO', {
+    return d.toLocaleDateString('en-US', {
       weekday: 'long',
-      day: 'numeric',
       month: 'long',
+      day: 'numeric',
     })
   }
 
-  return d.toLocaleDateString('nb-NO', {
-    day: 'numeric',
+  return d.toLocaleDateString('en-US', {
     month: 'short',
+    day: 'numeric',
   })
 }
 

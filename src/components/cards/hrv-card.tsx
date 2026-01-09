@@ -48,7 +48,7 @@ export function HRVCard() {
                   {trendIndicator.icon}
                 </span>
                 <span className="text-small text-foreground-subtle">
-                  {trend} 5 dager
+                  {trend} 5 days
                 </span>
               </div>
               <span

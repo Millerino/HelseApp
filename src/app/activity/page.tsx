@@ -12,13 +12,13 @@ import { formatNumber, formatDuration } from '@/lib/utils'
 import { movingAverage, trendDirection } from '@/lib/calculations'
 
 const workoutTypeLabels: Record<string, string> = {
-  running: 'Løping',
-  cycling: 'Sykling',
-  strength: 'Styrke',
+  running: 'Running',
+  cycling: 'Cycling',
+  strength: 'Strength',
   yoga: 'Yoga',
-  swimming: 'Svømming',
-  walking: 'Gåtur',
-  other: 'Annet',
+  swimming: 'Swimming',
+  walking: 'Walking',
+  other: 'Other',
 }
 
 export default function ActivityPage() {
@@ -70,7 +70,7 @@ export default function ActivityPage() {
         </Link>
         <div className="flex items-center gap-2">
           <Footprints className="h-5 w-5 text-foreground-subtle" />
-          <h1 className="text-page-header">Aktivitet</h1>
+          <h1 className="text-page-header">Activity</h1>
         </div>
       </div>
 
@@ -79,21 +79,21 @@ export default function ActivityPage() {
         <CardContent className="pt-5">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <div>
-              <p className="text-small text-foreground-subtle">Skritt i dag</p>
+              <p className="text-small text-foreground-subtle">Steps today</p>
               <p className="text-metric text-foreground">
                 {formatNumber(todayMetrics.steps)}
               </p>
             </div>
             <div>
-              <p className="text-small text-foreground-subtle">Aktive min</p>
+              <p className="text-small text-foreground-subtle">Active min</p>
               <p className="text-metric text-foreground">{todayMetrics.activeMinutes}</p>
             </div>
             <div>
-              <p className="text-small text-foreground-subtle">Treningsøkter</p>
+              <p className="text-small text-foreground-subtle">Workouts</p>
               <p className="text-metric text-foreground">{todayMetrics.workouts.length}</p>
             </div>
             <div>
-              <p className="text-small text-foreground-subtle">Kalorier</p>
+              <p className="text-small text-foreground-subtle">Calories</p>
               <p className="text-metric text-foreground">
                 {formatNumber(
                   todayMetrics.workouts.reduce((sum, w) => sum + (w.calories ?? 0), 0) +
@@ -108,24 +108,24 @@ export default function ActivityPage() {
       {/* Weekly summary */}
       <Card>
         <CardHeader>
-          <CardTitle>Denne uken</CardTitle>
+          <CardTitle>This week</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-3 gap-4 text-center">
             <div className="p-3 rounded-card bg-background-muted">
               <Footprints className="h-5 w-5 mx-auto mb-1 text-accent-yellow" />
               <p className="text-lg font-semibold">{formatNumber(weeklySteps)}</p>
-              <p className="text-small text-foreground-subtle">skritt</p>
+              <p className="text-small text-foreground-subtle">steps</p>
             </div>
             <div className="p-3 rounded-card bg-background-muted">
               <Timer className="h-5 w-5 mx-auto mb-1 text-accent-blue" />
               <p className="text-lg font-semibold">{weeklyActiveMin}</p>
-              <p className="text-small text-foreground-subtle">aktive min</p>
+              <p className="text-small text-foreground-subtle">active min</p>
             </div>
             <div className="p-3 rounded-card bg-background-muted">
               <Flame className="h-5 w-5 mx-auto mb-1 text-accent-red" />
               <p className="text-lg font-semibold">{weeklyWorkouts}</p>
-              <p className="text-small text-foreground-subtle">treninger</p>
+              <p className="text-small text-foreground-subtle">workouts</p>
             </div>
           </div>
         </CardContent>
@@ -134,14 +134,14 @@ export default function ActivityPage() {
       {/* Charts */}
       <Tabs defaultValue="steps" className="w-full">
         <TabsList className="w-full justify-start">
-          <TabsTrigger value="steps">Skritt</TabsTrigger>
-          <TabsTrigger value="active">Aktive minutter</TabsTrigger>
+          <TabsTrigger value="steps">Steps</TabsTrigger>
+          <TabsTrigger value="active">Active minutes</TabsTrigger>
         </TabsList>
 
         <TabsContent value="steps">
           <Card>
             <CardHeader>
-              <CardTitle>Skritt (30 dager)</CardTitle>
+              <CardTitle>Steps (30 days)</CardTitle>
             </CardHeader>
             <CardContent>
               <AreaChartComponent
@@ -158,7 +158,7 @@ export default function ActivityPage() {
         <TabsContent value="active">
           <Card>
             <CardHeader>
-              <CardTitle>Aktive minutter (30 dager)</CardTitle>
+              <CardTitle>Active minutes (30 days)</CardTitle>
             </CardHeader>
             <CardContent>
               <AreaChartComponent
@@ -177,7 +177,7 @@ export default function ActivityPage() {
       {recentWorkouts.length > 0 && (
         <Card>
           <CardHeader>
-            <CardTitle>Siste treningsøkter</CardTitle>
+            <CardTitle>Recent workouts</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-3">
@@ -222,7 +222,7 @@ export default function ActivityPage() {
         <CardHeader>
           <div className="flex items-center gap-2">
             <Info className="h-4 w-4 text-foreground-subtle" />
-            <CardTitle>Innsikt</CardTitle>
+            <CardTitle>Insights</CardTitle>
           </div>
         </CardHeader>
         <CardContent>
@@ -252,11 +252,11 @@ function generateActivityInsights(
   const stepsDiff = today.steps - avgSteps
   if (stepsDiff > 2000) {
     insights.push(
-      `Du har gått ${formatNumber(Math.round(stepsDiff))} flere skritt enn snittet ditt i dag.`
+      `You've walked ${formatNumber(Math.round(stepsDiff))} more steps than your average today.`
     )
   } else if (stepsDiff < -2000) {
     insights.push(
-      `Du ligger ${formatNumber(Math.round(Math.abs(stepsDiff)))} skritt under snittet. En kort gåtur kan hjelpe!`
+      `You're ${formatNumber(Math.round(Math.abs(stepsDiff)))} steps below average. A short walk could help!`
     )
   }
 
@@ -264,30 +264,30 @@ function generateActivityInsights(
   if (today.workouts.length > 0) {
     const totalWorkoutMin = today.workouts.reduce((sum: number, w: any) => sum + w.durationMin, 0)
     insights.push(
-      `Du har trent ${formatDuration(totalWorkoutMin)} i dag. Godt jobbet!`
+      `You've worked out for ${formatDuration(totalWorkoutMin)} today. Great job!`
     )
   }
 
   // Active minutes
   if (today.activeMinutes >= 30) {
     insights.push(
-      'Du har nådd anbefalt daglig aktivitetsnivå på 30 aktive minutter.'
+      'You\'ve reached the recommended daily activity level of 30 active minutes.'
     )
   } else {
     const remaining = 30 - today.activeMinutes
     insights.push(
-      `${remaining} minutter igjen til anbefalt daglig aktivitetsnivå.`
+      `${remaining} minutes remaining to reach recommended daily activity level.`
     )
   }
 
   // Trend
-  if (trend === 'stigende') {
+  if (trend === 'rising') {
     insights.push(
-      'Positiv trend: Aktivitetsnivået ditt har økt de siste dagene.'
+      'Positive trend: Your activity level has increased in recent days.'
     )
-  } else if (trend === 'fallende') {
+  } else if (trend === 'falling') {
     insights.push(
-      'Aktivitetsnivået har falt litt. Prøv å legge inn små bevegelsespauser.'
+      'Activity level has decreased slightly. Try adding small movement breaks.'
     )
   }
 

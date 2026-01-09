@@ -63,7 +63,7 @@ export function FavoriteMetrics() {
     <div className="flex flex-wrap gap-2">
       {favoriteMetrics.map((metricId) => {
         const { value, trend } = getMetricValue(metricId)
-        const trendIndicator = trend ? getTrendIndicator(trend as 'stigende' | 'stabil' | 'fallende') : null
+        const trendIndicator = trend ? getTrendIndicator(trend as 'rising' | 'stable' | 'falling') : null
 
         return (
           <div

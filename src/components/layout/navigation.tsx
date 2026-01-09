@@ -12,12 +12,12 @@ interface NavItem {
 }
 
 const navItems: NavItem[] = [
-  { href: '/', icon: Home, label: 'Hjem' },
-  { href: '/sleep', icon: Moon, label: 'Søvn' },
-  { href: '/recovery', icon: Heart, label: 'Restitusjon' },
-  { href: '/activity', icon: Activity, label: 'Aktivitet' },
-  { href: '/calendar', icon: Calendar, label: 'Kalender' },
-  { href: '/log', icon: BookOpen, label: 'Logg' },
+  { href: '/', icon: Home, label: 'Home' },
+  { href: '/sleep', icon: Moon, label: 'Sleep' },
+  { href: '/recovery', icon: Heart, label: 'Recovery' },
+  { href: '/activity', icon: Activity, label: 'Activity' },
+  { href: '/calendar', icon: Calendar, label: 'Calendar' },
+  { href: '/log', icon: BookOpen, label: 'Log' },
 ]
 
 export function BottomNav() {
@@ -57,7 +57,7 @@ export function SideNav() {
       <div className="flex h-16 items-center px-6">
         <Link href="/" className="flex items-center gap-2">
           <Heart className="h-6 w-6 text-accent-green" />
-          <span className="text-lg font-semibold text-foreground">Helse + Liv</span>
+          <span className="text-lg font-semibold text-foreground">Health + Life</span>
         </Link>
       </div>
 
@@ -93,7 +93,7 @@ export function SideNav() {
           )}
         >
           <Settings className="h-5 w-5" />
-          Innstillinger
+          Settings
         </Link>
       </div>
     </nav>

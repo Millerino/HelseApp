@@ -86,12 +86,12 @@ export default function LogPage() {
           </Link>
           <div className="flex items-center gap-2">
             <BookOpen className="h-5 w-5 text-foreground-subtle" />
-            <h1 className="text-page-header">Logg</h1>
+            <h1 className="text-page-header">Log</h1>
           </div>
         </div>
 
         <div className="flex items-center gap-2">
-          <Button variant="ghost" size="icon-sm" onClick={exportLog} title="Eksporter logg">
+          <Button variant="ghost" size="icon-sm" onClick={exportLog} title="Export log">
             <Download className="h-4 w-4" />
           </Button>
 
@@ -99,18 +99,18 @@ export default function LogPage() {
             <DialogTrigger asChild>
               <Button variant="secondary" size="sm">
                 <Plus className="h-4 w-4 mr-1" />
-                Nytt notat
+                New note
               </Button>
             </DialogTrigger>
             <DialogContent>
               <DialogHeader>
-                <DialogTitle>Nytt loggnotat</DialogTitle>
+                <DialogTitle>New journal entry</DialogTitle>
               </DialogHeader>
               <div className="space-y-4 pt-4">
                 <Textarea
                   value={newEntryText}
                   onChange={(e) => setNewEntryText(e.target.value)}
-                  placeholder="Hvordan føler du deg? Hva har skjedd i dag?"
+                  placeholder="How are you feeling? What happened today?"
                   rows={4}
                 />
 
@@ -138,7 +138,7 @@ export default function LogPage() {
                   disabled={!newEntryText.trim() && selectedTags.length === 0}
                   className="w-full"
                 >
-                  Lagre notat
+                  Save note
                 </Button>
               </div>
             </DialogContent>
@@ -155,7 +155,7 @@ export default function LogPage() {
             className="cursor-pointer shrink-0"
             onClick={() => setFilterTag(null)}
           >
-            Alle
+            All
           </Badge>
           {usedTags.map((tag) => (
             <Badge
@@ -175,9 +175,9 @@ export default function LogPage() {
         <Card>
           <CardContent className="py-12 text-center">
             <BookOpen className="h-12 w-12 mx-auto text-foreground-subtle mb-4" />
-            <p className="text-foreground-muted">Ingen notater ennå</p>
+            <p className="text-foreground-muted">No notes yet</p>
             <p className="text-small text-foreground-subtle mt-1">
-              Logg hvordan du føler deg for å se sammenhenger over tid.
+              Log how you're feeling to see patterns over time.
             </p>
           </CardContent>
         </Card>
@@ -197,7 +197,7 @@ export default function LogPage() {
                         <div className="flex items-start justify-between gap-3">
                           <div className="flex-1 min-w-0">
                             <p className="text-sm text-foreground">
-                              {entry.text || <span className="text-foreground-subtle italic">Ingen tekst</span>}
+                              {entry.text || <span className="text-foreground-subtle italic">No text</span>}
                             </p>
                             {entry.tags.length > 0 && (
                               <div className="flex flex-wrap gap-1.5 mt-2">
@@ -233,23 +233,23 @@ export default function LogPage() {
       {/* Stats card */}
       <Card>
         <CardHeader>
-          <CardTitle>Statistikk</CardTitle>
+          <CardTitle>Statistics</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-2 gap-4 text-center">
             <div className="p-3 rounded-card bg-background-muted">
               <p className="text-lg font-semibold">{journalEntries.length}</p>
-              <p className="text-small text-foreground-subtle">Totalt notater</p>
+              <p className="text-small text-foreground-subtle">Total notes</p>
             </div>
             <div className="p-3 rounded-card bg-background-muted">
               <p className="text-lg font-semibold">{usedTags.length}</p>
-              <p className="text-small text-foreground-subtle">Unike tags</p>
+              <p className="text-small text-foreground-subtle">Unique tags</p>
             </div>
           </div>
 
           {usedTags.length > 0 && (
             <div className="mt-4 pt-4 border-t border-border">
-              <p className="text-small text-foreground-subtle mb-2">Mest brukte tags</p>
+              <p className="text-small text-foreground-subtle mb-2">Most used tags</p>
               <div className="space-y-2">
                 {getTopTags(journalEntries, 3).map(({ tag, count }) => (
                   <div key={tag} className="flex items-center justify-between">

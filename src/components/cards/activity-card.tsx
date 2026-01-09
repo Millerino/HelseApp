@@ -28,7 +28,7 @@ export function ActivityCard() {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Footprints className="h-4 w-4 text-foreground-subtle" />
-              <CardTitle>Aktivitet</CardTitle>
+              <CardTitle>Activity</CardTitle>
             </div>
             <ChevronRight className="h-4 w-4 text-foreground-subtle" />
           </div>
@@ -38,16 +38,16 @@ export function ActivityCard() {
             <div>
               <p className="text-metric text-foreground">
                 {formatNumber(todayMetrics.steps)}
-                <span className="text-secondary text-foreground-muted ml-1">skritt</span>
+                <span className="text-secondary text-foreground-muted ml-1">steps</span>
               </p>
               <div className="flex items-center gap-3 mt-0.5">
                 <p className="text-small text-foreground-subtle">
-                  {todayMetrics.activeMinutes} aktive min
+                  {todayMetrics.activeMinutes} active min
                 </p>
                 {workoutCount > 0 && (
                   <p className="text-small text-foreground-subtle flex items-center gap-1">
                     <Flame className="h-3 w-3 text-accent-yellow" />
-                    {workoutCount} treningsøkt{workoutCount > 1 ? 'er' : ''}
+                    {workoutCount} workout{workoutCount > 1 ? 's' : ''}
                   </p>
                 )}
               </div>

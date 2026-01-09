@@ -33,7 +33,7 @@ export function RestingHRCard() {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Activity className="h-4 w-4 text-foreground-subtle" />
-              <CardTitle>Hvilepuls</CardTitle>
+              <CardTitle>Resting HR</CardTitle>
             </div>
             <ChevronRight className="h-4 w-4 text-foreground-subtle" />
           </div>
@@ -55,7 +55,7 @@ export function RestingHRCard() {
                   {trendIndicator.icon}
                 </span>
                 <span className="text-small text-foreground-subtle">
-                  {trend} 5 dager
+                  {trend} 5 days
                 </span>
               </div>
               <span className={cn('text-secondary font-medium', getDeviationColor())}>

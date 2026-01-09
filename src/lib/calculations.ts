@@ -30,10 +30,10 @@ export function calculateBaseline(metrics: DailyMetrics[]): BaselineData {
  * Determine trend direction for the last N values
  */
 export function trendDirection(series: number[], lastN: number = 5): TrendDirection {
-  if (series.length < 2) return 'stabil'
+  if (series.length < 2) return 'stable'
 
   const recent = series.slice(-lastN)
-  if (recent.length < 2) return 'stabil'
+  if (recent.length < 2) return 'stable'
 
   // Calculate simple linear regression slope
   const n = recent.length
@@ -49,9 +49,9 @@ export function trendDirection(series: number[], lastN: number = 5): TrendDirect
   const normalizedSlope = avg !== 0 ? (slope / avg) * 100 : 0
 
   // Thresholds for determining trend
-  if (normalizedSlope > 2) return 'stigende'
-  if (normalizedSlope < -2) return 'fallende'
-  return 'stabil'
+  if (normalizedSlope > 2) return 'rising'
+  if (normalizedSlope < -2) return 'falling'
+  return 'stable'
 }
 
 /**
@@ -92,38 +92,38 @@ export function statusEngine(
   const hrvDev = deviationFromBaseline(metricsToday.hrv, baseline.hrv)
   if (hrvDev.percent < -15) {
     redCount++
-    insights.push('HRV er betydelig lavere enn baseline. Kroppen din kan trenge mer hvile.')
+    insights.push('HRV is significantly lower than baseline. Your body may need more rest.')
   } else if (hrvDev.percent < -10) {
     yellowCount++
-    insights.push('HRV er litt lavere enn vanlig. Vurder stressnivå og søvnkvalitet.')
+    insights.push('HRV is slightly lower than usual. Consider your stress levels and sleep quality.')
   } else if (hrvDev.percent > 10) {
-    insights.push('HRV er høyere enn baseline - et godt tegn på restitusjon.')
+    insights.push('HRV is higher than baseline - a good sign of recovery.')
   }
 
   // Check resting HR (higher is concerning)
   const hrDev = deviationFromBaseline(metricsToday.restingHr, baseline.restingHr)
   if (hrDev.percent > 15) {
     redCount++
-    insights.push('Hvilepuls er merkbart høyere. Sjekk om du er utslitt eller under været.')
+    insights.push('Resting heart rate is noticeably higher. Check if you are exhausted or feeling unwell.')
   } else if (hrDev.percent > 10) {
     yellowCount++
-    insights.push('Hvilepuls er noe høyere enn normalt.')
+    insights.push('Resting heart rate is somewhat higher than normal.')
   }
 
   // Check sleep duration
   const sleepDev = deviationFromBaseline(metricsToday.sleep.totalSleep, baseline.sleepDuration)
   if (sleepDev.percent < -20) {
     redCount++
-    insights.push('Du sov betydelig mindre enn vanlig. Prøv å ta igjen søvn.')
+    insights.push('You slept significantly less than usual. Try to catch up on sleep.')
   } else if (sleepDev.percent < -10) {
     yellowCount++
-    insights.push('Søvnlengden var kortere enn ditt snitt.')
+    insights.push('Sleep duration was shorter than your average.')
   }
 
   // Check sleep score
   if (metricsToday.sleep.score < 60) {
     yellowCount++
-    insights.push('Søvnkvaliteten var under gjennomsnittet i natt.')
+    insights.push('Sleep quality was below average last night.')
   }
 
   // Determine status level
@@ -132,15 +132,15 @@ export function statusEngine(
 
   if (redCount >= 1 || yellowCount >= 3) {
     level = 'red'
-    message = 'Flere indikatorer peker ned. Vurder en roligere dag med fokus på restitusjon.'
+    message = 'Multiple indicators are trending down. Consider a lighter day focused on recovery.'
   } else if (yellowCount >= 1) {
     level = 'yellow'
-    message = 'Noen verdier er litt utenfor normalen. Hold et øye med hvordan du føler deg.'
+    message = 'Some values are slightly outside normal range. Keep an eye on how you feel.'
   } else {
     level = 'green'
-    message = 'Alt ser stabilt ut. Kroppen din ser ut til å restituere godt.'
+    message = 'Everything looks stable. Your body appears to be recovering well.'
     if (insights.length === 0) {
-      insights.push('Alle målinger er innenfor ditt normale område.')
+      insights.push('All measurements are within your normal range.')
     }
   }
 
@@ -160,9 +160,9 @@ export function formatPercent(value: number): string {
  */
 export function getTrendIndicator(direction: TrendDirection): { icon: string; color: string } {
   switch (direction) {
-    case 'stigende':
+    case 'rising':
       return { icon: '↑', color: 'text-accent-green' }
-    case 'fallende':
+    case 'falling':
       return { icon: '↓', color: 'text-accent-red' }
     default:
       return { icon: '→', color: 'text-foreground-muted' }

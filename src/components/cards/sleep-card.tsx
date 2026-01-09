@@ -25,7 +25,7 @@ export function SleepCard() {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Moon className="h-4 w-4 text-foreground-subtle" />
-              <CardTitle>Søvn</CardTitle>
+              <CardTitle>Sleep</CardTitle>
             </div>
             <ChevronRight className="h-4 w-4 text-foreground-subtle" />
           </div>

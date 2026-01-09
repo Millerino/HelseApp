@@ -58,7 +58,7 @@ export interface StatusResult {
   insights: string[]
 }
 
-export type TrendDirection = 'stigende' | 'stabil' | 'fallende'
+export type TrendDirection = 'rising' | 'stable' | 'falling'
 
 export interface BaselineData {
   hrv: number
@@ -97,16 +97,16 @@ export interface UserSettings {
 
 // Available tags for journal entries
 export const AVAILABLE_TAGS = [
-  'alkohol',
+  'alcohol',
   'stress',
-  'sen mat',
-  'reise',
-  'dårlig søvn',
-  'god trening',
-  'syk',
-  'medisin',
-  'koffein',
-  'meditasjon',
+  'late meal',
+  'travel',
+  'poor sleep',
+  'good workout',
+  'sick',
+  'medication',
+  'caffeine',
+  'meditation',
 ] as const
 
 export type JournalTag = typeof AVAILABLE_TAGS[number]

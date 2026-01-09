@@ -165,14 +165,14 @@ export function generateTodayCalendarEvents(): CalendarEvent[] {
   return [
     {
       id: generateId(),
-      title: 'Standup-møte',
+      title: 'Standup meeting',
       start: `${dateStr}T09:00:00`,
       end: `${dateStr}T09:15:00`,
       type: 'work',
     },
     {
       id: generateId(),
-      title: 'Lunsj med Thomas',
+      title: 'Lunch with Thomas',
       start: `${dateStr}T12:00:00`,
       end: `${dateStr}T13:00:00`,
       location: 'Kaffebrenneriet',
@@ -180,14 +180,14 @@ export function generateTodayCalendarEvents(): CalendarEvent[] {
     },
     {
       id: generateId(),
-      title: 'Prosjektgjennomgang',
+      title: 'Project review',
       start: `${dateStr}T14:00:00`,
       end: `${dateStr}T15:30:00`,
       type: 'work',
     },
     {
       id: generateId(),
-      title: 'Trening',
+      title: 'Workout',
       start: `${dateStr}T17:30:00`,
       end: `${dateStr}T18:30:00`,
       location: 'SATS Majorstuen',
@@ -210,14 +210,14 @@ export function generateJournalEntries(): JournalEntry[] {
 
     if (seededRandom() < 0.6) { // 60% of days have an entry
       const possibleEntries = [
-        { text: 'Følte meg litt sliten i dag, tok det rolig.', tags: ['stress'], mood: 3 as const },
-        { text: 'God løpetur langs Akerselva. Føler meg bra!', tags: ['god trening'], mood: 5 as const },
-        { text: 'Dårlig søvn etter sen middag.', tags: ['sen mat', 'dårlig søvn'], mood: 2 as const },
-        { text: 'Produktiv dag på jobb. Fikk trent også.', tags: ['god trening'], mood: 4 as const },
-        { text: 'Vennemiddag med vin. Hyggelig kveld.', tags: ['alkohol'], mood: 4 as const },
-        { text: 'Kjente meg litt rusten, trenger mer hvile.', tags: ['stress'], mood: 3 as const },
-        { text: 'Mediterte 20 min. Rolig start på dagen.', tags: ['meditasjon'], mood: 4 as const },
-        { text: 'Lang arbeidsdag. Mye koffein.', tags: ['koffein', 'stress'], mood: 2 as const },
+        { text: 'Felt a bit tired today, took it easy.', tags: ['stress'], mood: 3 as const },
+        { text: 'Good run along the river. Feeling great!', tags: ['good workout'], mood: 5 as const },
+        { text: 'Poor sleep after late dinner.', tags: ['late meal', 'bad sleep'], mood: 2 as const },
+        { text: 'Productive day at work. Got a workout in too.', tags: ['good workout'], mood: 4 as const },
+        { text: 'Dinner with friends and wine. Nice evening.', tags: ['alcohol'], mood: 4 as const },
+        { text: 'Felt a bit worn out, need more rest.', tags: ['stress'], mood: 3 as const },
+        { text: 'Meditated for 20 min. Calm start to the day.', tags: ['meditation'], mood: 4 as const },
+        { text: 'Long workday. Lots of caffeine.', tags: ['caffeine', 'stress'], mood: 2 as const },
       ]
 
       const entry = possibleEntries[randomInRange(0, possibleEntries.length - 1)]

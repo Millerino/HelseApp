@@ -11,12 +11,12 @@ import type { CardId } from '@/types'
 import { cn } from '@/lib/utils'
 
 const cardLabels: Record<CardId, string> = {
-  sleep: 'Søvn',
+  sleep: 'Sleep',
   hrv: 'HRV',
-  restingHr: 'Hvilepuls',
-  activity: 'Aktivitet',
-  calendar: 'Kalender',
-  log: 'Logg',
+  restingHr: 'Resting HR',
+  activity: 'Activity',
+  calendar: 'Calendar',
+  log: 'Log',
 }
 
 export default function SettingsPage() {
@@ -43,18 +43,18 @@ export default function SettingsPage() {
         </Link>
         <div className="flex items-center gap-2">
           <Settings className="h-5 w-5 text-foreground-subtle" />
-          <h1 className="text-page-header">Innstillinger</h1>
+          <h1 className="text-page-header">Settings</h1>
         </div>
       </div>
 
       {/* Card visibility */}
       <Card>
         <CardHeader>
-          <CardTitle>Dashboardkort</CardTitle>
+          <CardTitle>Dashboard cards</CardTitle>
         </CardHeader>
         <CardContent>
           <p className="text-small text-foreground-subtle mb-4">
-            Velg hvilke kort som vises på dashboardet. Dra for å endre rekkefølge.
+            Select which cards to display on the dashboard. Drag to change order.
           </p>
 
           <div className="space-y-3">
@@ -80,11 +80,11 @@ export default function SettingsPage() {
       {/* Favorite metrics */}
       <Card>
         <CardHeader>
-          <CardTitle>Favorittmetrics</CardTitle>
+          <CardTitle>Favorite metrics</CardTitle>
         </CardHeader>
         <CardContent>
           <p className="text-small text-foreground-subtle mb-4">
-            Velg opptil 3 metrics som vises som hurtigvisning på dashboardet.
+            Select up to 3 metrics to display as quick view on the dashboard.
           </p>
 
           <div className="flex flex-wrap gap-2">
@@ -107,7 +107,7 @@ export default function SettingsPage() {
           </div>
 
           <p className="text-small text-foreground-subtle mt-3">
-            {favoriteMetrics.length}/3 valgt
+            {favoriteMetrics.length}/3 selected
           </p>
         </CardContent>
       </Card>
@@ -115,13 +115,13 @@ export default function SettingsPage() {
       {/* Theme */}
       <Card>
         <CardHeader>
-          <CardTitle>Utseende</CardTitle>
+          <CardTitle>Appearance</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm font-medium">Mørk modus</p>
-              <p className="text-small text-foreground-subtle">Kommer snart</p>
+              <p className="text-sm font-medium">Dark mode</p>
+              <p className="text-small text-foreground-subtle">Coming soon</p>
             </div>
             <Switch disabled checked={theme === 'dark'} />
           </div>
@@ -131,7 +131,7 @@ export default function SettingsPage() {
       {/* Data providers */}
       <Card>
         <CardHeader>
-          <CardTitle>Datakilder</CardTitle>
+          <CardTitle>Data sources</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="space-y-4">
@@ -142,11 +142,11 @@ export default function SettingsPage() {
                 </div>
                 <div>
                   <p className="text-sm font-medium">Apple Health</p>
-                  <p className="text-small text-foreground-subtle">Ikke tilkoblet</p>
+                  <p className="text-small text-foreground-subtle">Not connected</p>
                 </div>
               </div>
               <Button variant="outline" size="sm" disabled>
-                Koble til
+                Connect
               </Button>
             </div>
 
@@ -157,11 +157,11 @@ export default function SettingsPage() {
                 </div>
                 <div>
                   <p className="text-sm font-medium">Google Fit</p>
-                  <p className="text-small text-foreground-subtle">Ikke tilkoblet</p>
+                  <p className="text-small text-foreground-subtle">Not connected</p>
                 </div>
               </div>
               <Button variant="outline" size="sm" disabled>
-                Koble til
+                Connect
               </Button>
             </div>
 
@@ -172,17 +172,17 @@ export default function SettingsPage() {
                 </div>
                 <div>
                   <p className="text-sm font-medium">Oura Ring</p>
-                  <p className="text-small text-foreground-subtle">Ikke tilkoblet</p>
+                  <p className="text-small text-foreground-subtle">Not connected</p>
                 </div>
               </div>
               <Button variant="outline" size="sm" disabled>
-                Koble til
+                Connect
               </Button>
             </div>
           </div>
 
           <p className="text-small text-foreground-subtle mt-4 text-center">
-            Integrasjoner med helseapper kommer snart.
+            Integrations with health apps coming soon.
           </p>
         </CardContent>
       </Card>
@@ -190,16 +190,16 @@ export default function SettingsPage() {
       {/* Reset */}
       <Card>
         <CardHeader>
-          <CardTitle>Tilbakestill</CardTitle>
+          <CardTitle>Reset</CardTitle>
         </CardHeader>
         <CardContent>
           <p className="text-small text-foreground-subtle mb-4">
-            Tilbakestill alle innstillinger til standardverdier.
+            Reset all settings to default values.
           </p>
 
           <Button variant="outline" onClick={resetSettings} className="w-full">
             <RotateCcw className="h-4 w-4 mr-2" />
-            Tilbakestill innstillinger
+            Reset settings
           </Button>
         </CardContent>
       </Card>
@@ -208,9 +208,9 @@ export default function SettingsPage() {
       <Card>
         <CardContent className="py-6 text-center">
           <p className="text-sm font-medium text-foreground">Helse + Liv</p>
-          <p className="text-small text-foreground-subtle mt-1">Versjon 0.1.0 MVP</p>
+          <p className="text-small text-foreground-subtle mt-1">Version 0.1.0 MVP</p>
           <p className="text-small text-foreground-subtle mt-4">
-            En minimalistisk helseapp for daglig oversikt over søvn, restitusjon og aktivitet.
+            A minimalist health app for daily overview of sleep, recovery, and activity.
           </p>
         </CardContent>
       </Card>
