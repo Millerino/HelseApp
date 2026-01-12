@@ -58,12 +58,30 @@ export interface DayPlan {
 
 // User profile and goals
 export interface UserProfile {
+  // Personal info
+  name: string
+  email?: string
+  dateOfBirth?: string    // ISO date
+  gender?: 'male' | 'female' | 'other' | 'prefer-not-to-say'
+  height: number          // cm
+
+  // Body goals
   currentWeight: number   // kg
   goalWeight: number      // kg
   currentCalories: number // daily intake
   goalCalories: number    // target daily intake
+
+  // Activity preferences
+  activityLevel: 'sedentary' | 'light' | 'moderate' | 'active' | 'very-active'
+  weeklyWorkoutGoal: number  // number of workouts per week
+  dailyStepGoal: number
+
+  // Goals and focus
   challenges: string[]    // year challenges/focus areas
   focusAreas: string[]    // what to focus on this year
+
+  // Units preference
+  units: 'metric' | 'imperial'
 }
 
 // Weight/calorie log entry

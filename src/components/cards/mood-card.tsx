@@ -16,7 +16,7 @@ const moodConfig = {
 }
 
 export function MoodCard() {
-  const { journalEntries, addJournalEntry, todayMetrics, getMoodData } = useHealthData()
+  const { journalEntries, addJournalEntry, deleteJournalEntry, todayMetrics, getMoodData } = useHealthData()
   const [selectedMood, setSelectedMood] = useState<number | null>(null)
 
   // Find today's mood entry
@@ -34,6 +34,20 @@ export function MoodCard() {
   const sleepScore = todayMetrics?.sleep.score
 
   const handleMoodSelect = useCallback((mood: 1 | 2 | 3 | 4 | 5) => {
+    // If clicking the same mood, deselect it
+    if (currentMood === mood) {
+      if (todayEntry) {
+        deleteJournalEntry(todayEntry.id)
+      }
+      setSelectedMood(null)
+      return
+    }
+
+    // If there's an existing entry, remove it first
+    if (todayEntry) {
+      deleteJournalEntry(todayEntry.id)
+    }
+
     setSelectedMood(mood)
     addJournalEntry({
       dateTime: new Date().toISOString(),
@@ -41,7 +55,7 @@ export function MoodCard() {
       tags: [],
       mood,
     })
-  }, [addJournalEntry])
+  }, [addJournalEntry, deleteJournalEntry, currentMood, todayEntry])
 
   return (
     <Card>
@@ -57,7 +71,7 @@ export function MoodCard() {
         </div>
       </CardHeader>
       <CardContent>
-        {/* Mood selector */}
+        {/* Mood selector - click again to deselect */}
         <div className="flex justify-between gap-1 mb-4">
           {([1, 2, 3, 4, 5] as const).map((mood) => {
             const config = moodConfig[mood]
@@ -72,12 +86,10 @@ export function MoodCard() {
                   e.stopPropagation()
                   handleMoodSelect(mood)
                 }}
-                disabled={!!todayEntry}
                 className={cn(
                   'flex-1 flex flex-col items-center gap-1 py-2 px-1 rounded-lg',
                   'transition-all duration-200',
-                  isSelected ? [config.bg, 'scale-105'] : 'hover:bg-background-muted',
-                  todayEntry && !isSelected && 'opacity-40'
+                  isSelected ? [config.bg, 'scale-105 ring-2 ring-offset-1 ring-offset-background', `ring-${config.color.replace('text-', '')}/30`] : 'hover:bg-background-muted',
                 )}
               >
                 <Icon className={cn(
@@ -94,6 +106,12 @@ export function MoodCard() {
             )
           })}
         </div>
+
+        {currentMood && (
+          <p className="text-[11px] text-foreground-subtle text-center mb-3">
+            Click again to change
+          </p>
+        )}
 
         {/* Stats row */}
         <div className="flex items-center justify-between pt-3 border-t border-border">

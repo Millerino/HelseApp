@@ -74,12 +74,18 @@ const HealthDataContext = createContext<HealthDataContextType | null>(null)
 
 // Default profile
 const DEFAULT_PROFILE: UserProfile = {
+  name: '',
+  height: 175,
   currentWeight: 75,
   goalWeight: 72,
   currentCalories: 2200,
   goalCalories: 2000,
+  activityLevel: 'moderate',
+  weeklyWorkoutGoal: 4,
+  dailyStepGoal: 10000,
   challenges: ['Run a half marathon', 'Meditate daily for 30 days'],
   focusAreas: ['Consistent sleep schedule', 'Strength training 3x/week'],
+  units: 'metric',
 }
 
 // Generate default day plans

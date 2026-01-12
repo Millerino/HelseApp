@@ -1,8 +1,10 @@
 'use client'
 
-import { useState, useRef, useCallback, useEffect } from 'react'
-import { CalendarDays, ChevronUp, ChevronDown, Dumbbell, Sofa, Zap } from 'lucide-react'
+import { useState, useRef, useCallback } from 'react'
+import { CalendarDays, ChevronUp, ChevronDown, Dumbbell, Sofa, Zap, X, Check } from 'lucide-react'
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card'
+import { Input } from '@/components/ui/input'
+import { Button } from '@/components/ui/button'
 import { useHealthData } from '@/providers/health-data-provider'
 import { toISODateString } from '@/lib/utils'
 import { cn } from '@/lib/utils'
@@ -46,7 +48,10 @@ function getDateLabel(date: Date): string {
 
 export function DayPlannerCard() {
   const { dayPlans, setDayPlan, getDayPlan } = useHealthData()
-  const [centerIndex, setCenterIndex] = useState(3) // Today is at index 3 (middle of 7 days)
+  const [centerIndex, setCenterIndex] = useState(3)
+  const [editingDate, setEditingDate] = useState<string | null>(null)
+  const [editNote, setEditNote] = useState('')
+  const [editType, setEditType] = useState<DayPlan['type']>('workout')
   const containerRef = useRef<HTMLDivElement>(null)
 
   // Generate 7 days centered on today
@@ -71,13 +76,24 @@ export function DayPlannerCard() {
     setCenterIndex(prev => Math.min(5, prev + 1))
   }, [])
 
-  const cycleDayType = useCallback((dateStr: string) => {
-    const current = getDayPlan(dateStr)
-    const types: DayPlan['type'][] = ['workout', 'rest', 'light']
-    const currentIndex = current ? types.indexOf(current.type) : -1
-    const nextType = types[(currentIndex + 1) % 3]
-    setDayPlan({ date: dateStr, type: nextType })
-  }, [getDayPlan, setDayPlan])
+  const openEditor = (dateStr: string) => {
+    const plan = getDayPlan(dateStr)
+    setEditingDate(dateStr)
+    setEditType(plan?.type || 'workout')
+    setEditNote(plan?.note || '')
+  }
+
+  const saveEdit = () => {
+    if (editingDate) {
+      setDayPlan({ date: editingDate, type: editType, note: editNote })
+      setEditingDate(null)
+    }
+  }
+
+  const cancelEdit = () => {
+    setEditingDate(null)
+    setEditNote('')
+  }
 
   return (
     <Card>
@@ -88,6 +104,53 @@ export function DayPlannerCard() {
         </div>
       </CardHeader>
       <CardContent>
+        {/* Edit modal */}
+        {editingDate && (
+          <div className="mb-4 p-4 bg-background-muted rounded-xl space-y-3">
+            <div className="flex items-center justify-between">
+              <p className="text-sm font-medium">
+                {days.find(d => d.date === editingDate)?.isToday ? 'Today' :
+                 getDateLabel(days.find(d => d.date === editingDate)?.dateObj || new Date())}
+              </p>
+              <button onClick={cancelEdit} className="text-foreground-subtle hover:text-foreground">
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            {/* Type selector */}
+            <div className="flex gap-2">
+              {(Object.keys(dayTypeConfig) as DayPlan['type'][]).map((type) => {
+                const config = dayTypeConfig[type]
+                return (
+                  <button
+                    key={type}
+                    onClick={() => setEditType(type)}
+                    className={cn(
+                      'flex-1 py-2 px-3 rounded-lg text-small font-medium transition-colors',
+                      editType === type ? [config.bg, config.text] : 'bg-background text-foreground-muted hover:bg-background-subtle'
+                    )}
+                  >
+                    {config.label}
+                  </button>
+                )
+              })}
+            </div>
+
+            {/* Custom note */}
+            <Input
+              placeholder="What's your plan? (e.g., Leg day, 5K run, Yoga)"
+              value={editNote}
+              onChange={(e) => setEditNote(e.target.value)}
+              onKeyDown={(e) => e.key === 'Enter' && saveEdit()}
+            />
+
+            <Button onClick={saveEdit} size="sm" className="w-full">
+              <Check className="h-4 w-4 mr-1" />
+              Save
+            </Button>
+          </div>
+        )}
+
         <div className="relative">
           {/* Scroll up button */}
           <button
@@ -104,11 +167,8 @@ export function DayPlannerCard() {
             <ChevronUp className="h-4 w-4" />
           </button>
 
-          {/* Days container with scroll effect */}
-          <div
-            ref={containerRef}
-            className="py-6 space-y-2 overflow-hidden"
-          >
+          {/* Days container */}
+          <div ref={containerRef} className="py-6 space-y-2 overflow-hidden">
             {visibleDays.map((day, idx) => {
               const plan = getDayPlan(day.date)
               const type = plan?.type || 'workout'
@@ -122,20 +182,14 @@ export function DayPlannerCard() {
                   onClick={(e) => {
                     e.preventDefault()
                     e.stopPropagation()
-                    cycleDayType(day.date)
+                    openEditor(day.date)
                   }}
                   className={cn(
                     'w-full flex items-center gap-3 px-3 py-2.5 rounded-xl',
                     'transition-all duration-300 ease-out',
                     'border',
-                    isCenter ? [
-                      config.bg,
-                      config.border,
-                      'scale-100 opacity-100',
-                    ] : [
-                      'bg-background-subtle/50 border-transparent',
-                      'scale-95 opacity-60',
-                    ],
+                    isCenter ? [config.bg, config.border, 'scale-100 opacity-100']
+                             : ['bg-background-subtle/50 border-transparent', 'scale-95 opacity-60'],
                     day.isPast && !isCenter && 'opacity-40',
                     'hover:opacity-100 hover:scale-[0.98]'
                   )}
@@ -151,20 +205,20 @@ export function DayPlannerCard() {
                     )} />
                   </div>
 
-                  <div className="flex-1 text-left">
+                  <div className="flex-1 text-left min-w-0">
                     <p className={cn(
                       'text-sm font-medium',
                       isCenter ? 'text-foreground' : 'text-foreground-muted'
                     )}>
                       {getDayName(day.dateObj, day.isToday)}
                     </p>
-                    <p className="text-small text-foreground-subtle">
-                      {getDateLabel(day.dateObj)}
+                    <p className="text-small text-foreground-subtle truncate">
+                      {plan?.note || getDateLabel(day.dateObj)}
                     </p>
                   </div>
 
                   <span className={cn(
-                    'text-small font-medium px-2 py-0.5 rounded-md',
+                    'text-small font-medium px-2 py-0.5 rounded-md shrink-0',
                     'transition-colors duration-300',
                     isCenter ? [config.bg, config.text] : 'text-foreground-subtle'
                   )}>
@@ -200,6 +254,10 @@ export function DayPlannerCard() {
             </span>
           ))}
         </div>
+
+        <p className="text-[11px] text-foreground-subtle text-center mt-2">
+          Click any day to customize
+        </p>
       </CardContent>
     </Card>
   )

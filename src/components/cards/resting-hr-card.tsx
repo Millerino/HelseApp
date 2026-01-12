@@ -4,13 +4,12 @@ import Link from 'next/link'
 import { Activity, ChevronRight } from 'lucide-react'
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card'
 import { Sparkline } from '@/components/charts/sparkline'
-import { EditMetricDialog } from '@/components/ui/edit-metric-dialog'
 import { useHealthData } from '@/providers/health-data-provider'
 import { trendDirection, deviationFromBaseline, formatPercent, getTrendIndicator } from '@/lib/calculations'
 import { cn } from '@/lib/utils'
 
 export function RestingHRCard() {
-  const { todayMetrics, metrics, baseline, updateTodayMetric } = useHealthData()
+  const { todayMetrics, metrics, baseline } = useHealthData()
 
   if (!todayMetrics) return null
 
@@ -29,21 +28,12 @@ export function RestingHRCard() {
 
   return (
     <Link href="/recovery">
-      <Card className="group cursor-pointer transition-all hover:shadow-card-hover">
+      <Card className="cursor-pointer transition-all hover:shadow-card-hover">
         <CardHeader className="pb-2">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Activity className="h-4 w-4 text-foreground-subtle" />
               <CardTitle>Resting HR</CardTitle>
-              <EditMetricDialog
-                title="Resting HR"
-                value={todayMetrics.restingHr}
-                unit="bpm"
-                onSave={(v) => updateTodayMetric('restingHr', v)}
-                min={30}
-                max={120}
-                description="Resting heart rate in beats per minute"
-              />
             </div>
             <ChevronRight className="h-4 w-4 text-foreground-subtle" />
           </div>

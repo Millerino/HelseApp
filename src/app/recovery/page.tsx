@@ -7,12 +7,13 @@ import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { LineChartComponent } from '@/components/charts/line-chart'
+import { InlineEdit } from '@/components/ui/inline-edit'
 import { useHealthData } from '@/providers/health-data-provider'
 import { movingAverage, trendDirection, deviationFromBaseline, formatPercent } from '@/lib/calculations'
 import { cn } from '@/lib/utils'
 
 export default function RecoveryPage() {
-  const { todayMetrics, metrics, baseline, journalEntries } = useHealthData()
+  const { todayMetrics, metrics, baseline, journalEntries, updateTodayMetric } = useHealthData()
 
   if (!todayMetrics) return null
 
@@ -61,17 +62,20 @@ export default function RecoveryPage() {
         </div>
       </div>
 
-      {/* Today's summary */}
+      {/* Today's summary - click values to edit */}
       <div className="grid gap-4 md:grid-cols-2">
         <Card>
           <CardContent className="pt-5">
             <div className="flex items-start justify-between">
               <div>
-                <p className="text-small text-foreground-subtle">HRV</p>
-                <p className="text-metric text-foreground">
-                  {todayMetrics.hrv}
-                  <span className="text-secondary text-foreground-muted ml-1">ms</span>
-                </p>
+                <p className="text-small text-foreground-subtle mb-1">HRV</p>
+                <InlineEdit
+                  value={todayMetrics.hrv}
+                  unit="ms"
+                  onSave={(v) => updateTodayMetric('hrv', v as number)}
+                  min={10}
+                  max={200}
+                />
               </div>
               <TrendBadge trend={hrvTrend} inverted={false} />
             </div>
@@ -101,11 +105,14 @@ export default function RecoveryPage() {
           <CardContent className="pt-5">
             <div className="flex items-start justify-between">
               <div>
-                <p className="text-small text-foreground-subtle">Resting heart rate</p>
-                <p className="text-metric text-foreground">
-                  {todayMetrics.restingHr}
-                  <span className="text-secondary text-foreground-muted ml-1">bpm</span>
-                </p>
+                <p className="text-small text-foreground-subtle mb-1">Resting heart rate</p>
+                <InlineEdit
+                  value={todayMetrics.restingHr}
+                  unit="bpm"
+                  onSave={(v) => updateTodayMetric('restingHr', v as number)}
+                  min={30}
+                  max={120}
+                />
               </div>
               <TrendBadge trend={hrTrend} inverted={true} />
             </div>
